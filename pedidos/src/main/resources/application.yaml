@@ -1,3 +1,53 @@
+server:
+  port: 8081
+
 spring:
   application:
     name: pedidos
+
+threads:
+  virtual:
+    enabled: true
+
+# Erros da API no formato padrão RFC 9457 (Problem Details)
+mvc:
+  problemdetails:
+    enabled: true
+
+kafka:
+  # Endereço do Cluster
+  bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+  producer:
+    key-serializer: org.apache.kafka.common.serialization.StringSerializer
+    value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+
+    # Durabilidade: só considera "enviado" quando todas as réplicas em dia gravaram
+    acks: all
+
+    #Desempenho: comprime os lotes de mensagem
+    compression-type: lz4
+    properties:
+      # Evita duplicatas causadas por reenvios automáticos do producer
+      enable.idempotence: true
+      # Espera até 10ms para juntar mensagens no mesmo lote
+      linger.ms: 10
+      # Se o Kafka estiver fora do Ar, falha em 5s e, vez de travar 60s
+      max.block.ms: 5000
+      # NÃO envia o nome da classe Java no cabeçalho: o contrato é o JSON
+      spring.json.add.type.headers: false
+
+  template:
+    observation-enabled: true
+
+app:
+  kafka:
+    topico-pedidos-criados: pedidos.criados.v1
+    particoes: 3
+    replicas: 1               # Em produção 3
+    min-insync-replicas: 1    # Em produção 2
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

@@ -11,8 +11,8 @@
 	<groupId>io.github.nathanbarrosdev.loja</groupId>
 	<artifactId>pedidos</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>pedidos</name>
+	<description>Recebe pedidos e publica eventos PedidoCriado no Kafka</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -80,6 +80,11 @@
 		<dependency>
 			<groupId>org.testcontainers</groupId>
 			<artifactId>testcontainers-kafka</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.awaitility</groupId>
+			<artifactId>awaitility</artifactId>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
