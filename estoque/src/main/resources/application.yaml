@@ -1,3 +1,55 @@
+server:
+  port: 8082
+
 spring:
   application:
-    name: estoque
+    name: estoque-service
+
+  threads:
+    virtual:
+      enabled: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+    consumer:
+      # Todas as instâncias do estoque-service formam UM grupo e dividem as partições
+      group-id: estoque-service
+      # Grupo novo, sem offset salvo? Começa a ler do início do tópico.
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # O ErrorHandlingDeserializer "embrulha" o deserializador real:
+      # se chegar uma mensagem malformada, ele NÃO derruba o consumidor.
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        # Como o produtor não envia o tipo Java, dizemos para qual classe converter
+        spring.json.value.default.type: io.github.nathanbarrosdev.loja.estoque.evento.PedidoCriadoEvent
+        spring.json.use.type.headers: false
+        spring.json.trusted.packages: io.github.nathanbarrosdev.loja.estoque.evento
+
+    # O consumidor também PRODUZ: ele envia mensagens com falha para o Dead Letter Topic
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      acks: all
+      properties:
+        spring.json.add.type.headers: false
+
+    listener:
+      # Até 3 threads consumidoras nesta instância (1 por partição)
+      concurrency: 3
+      observation-enabled: true
+
+app:
+  kafka:
+    topico-pedidos-criados: pedidos.criados.v1
+    topico-dlt: pedidos.criados.v1.estoque.dlt
+    particoes-dlt: 3
+    replicas: 1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
