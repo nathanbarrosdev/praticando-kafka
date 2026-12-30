@@ -1,4 +1,4 @@
-package io.github.nathanbarrosdev.loja.estoque.controller;
+package io.github.nathanbarrosdev.loja.estoque.api;
 
 import io.github.nathanbarrosdev.loja.estoque.estoque.EstoqueService;
 import org.springframework.web.bind.annotation.GetMapping;
