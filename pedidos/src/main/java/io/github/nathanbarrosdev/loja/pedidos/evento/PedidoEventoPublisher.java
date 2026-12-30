@@ -4,6 +4,7 @@ import io.github.nathanbarrosdev.loja.pedidos.config.AppKafkaProperties;
 import io.github.nathanbarrosdev.loja.pedidos.pedido.Pedido;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.kafka.KafkaException;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
@@ -47,7 +48,7 @@ public class PedidoEventoPublisher {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new PublicacaoEventoException("Publicação interrompida", e);
-        } catch (ExecutionException | TimeoutException e) {
+        } catch (KafkaException | ExecutionException | TimeoutException e) {
             throw new PublicacaoEventoException(
                     "Falha ao publicar evento do pedido " + pedido.id(), e
             );
