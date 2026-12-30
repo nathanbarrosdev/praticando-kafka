@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public record CriarPedidoRequest(
-        @NotBlank String clientId,
+        @NotBlank String clienteId,
         @NotEmpty List<@Valid Item> itens)
 {
     public record Item(

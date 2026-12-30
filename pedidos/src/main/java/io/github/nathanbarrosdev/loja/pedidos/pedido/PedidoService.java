@@ -31,7 +31,7 @@ public class PedidoService {
                 .map(ItemPedido::subTotal)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
-        var pedido = new Pedido(UUID.randomUUID(), request.clientId(), itens, valorTotal, Instant.now());
+        var pedido = new Pedido(UUID.randomUUID(), request.clienteId(), itens, valorTotal, Instant.now());
 
         repository.salvar(pedido);
         publisher.publicarPedidoCriado(pedido);

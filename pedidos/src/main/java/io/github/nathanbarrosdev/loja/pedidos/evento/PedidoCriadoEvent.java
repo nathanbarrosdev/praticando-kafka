@@ -10,7 +10,7 @@ import java.util.UUID;
 public record PedidoCriadoEvent(
         UUID eventoId,
         UUID pedidoId,
-        String clientId,
+        String clienteId,
         List<Item> itens,
         BigDecimal valorTotal,
         Instant criadoEm
@@ -28,7 +28,7 @@ public record PedidoCriadoEvent(
         return new PedidoCriadoEvent(
                 UUID.randomUUID(),
                 pedido.id(),
-                pedido.clientId(),
+                pedido.clienteId(),
                 itens,
                 pedido.valorTotal(),
                 pedido.criadoEm()

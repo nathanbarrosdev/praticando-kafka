@@ -7,7 +7,7 @@ import java.util.UUID;
 
 public record Pedido(
         UUID id,
-        String clientId,
+        String clienteId,
         List<ItemPedido> itens,
         BigDecimal valorTotal,
         Instant criadoEm
